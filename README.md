@@ -205,13 +205,15 @@ python run_preflight_github_check.py
 
 ```text
 .
+├── assets/
+│   └── soc_architecture.png              # UCD-SoC architecture diagram
 ├── blank_cyber_defense_soc_netlist.npz   # Blank (unprovisioned) netlist
 ├── provision_user_key.py                 # Key provisioning and pin-removal tool
 ├── sds_enclave.py                        # Enclave driver and simulation SDK
 ├── example_usage.py                      # Quickstart demo (5 scenarios)
 ├── run_preflight_github_check.py         # Verification harness (Z3 + stress tests)
-├── whitepaper.pdf                        # Technical white paper (23 pages)
-├── Datasheet.pdf                         # Official hardware datasheet (4 pages)
+├── CDS_Cyber_Defense_SoC_V1.0.pdf        # Technical white paper (23 pages)
+├── CDS_Datasheet.pdf                     # Official hardware datasheet (4 pages)
 ├── requirements.txt                      # Runtime dependencies
 ├── LICENSE                               # Apache License 2.0
 └── README.md
