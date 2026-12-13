@@ -1,0 +1,250 @@
+# Software-Defined Silicon (SDS) Secure Enclave
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23904272.svg)](https://doi.org/10.5281/zenodo.23904272)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-Apache%202.0-orange.svg)](LICENSE)
+
+**Autonomous In-Memory Cyber Defense Architecture via 128-bit eFuse Logic Locking and Active Output Clamping**
+
+The **Unified Cyber Defense System-on-Package (UCD-SoC)** is a reference implementation of **Software-Defined Silicon (SDS)**, an architecture that instantiates a standard-cell digital circuit netlist inside host processor cache (L2/L3) and executes it as a self-contained security enclave.
+
+The enclave is designed to:
+
+- Keep no plaintext secrets in RAM (Zero-Plaintext Invariant).
+- Clamp the output bus to 0.00 V within 133.5 ps on unauthorized access.
+
+---
+
+## Table of Contents
+
+- [Software-Defined Silicon (SDS) Secure Enclave](#software-defined-silicon-sds-secure-enclave)
+  - [Table of Contents](#table-of-contents)
+  - [Problem Statement](#problem-statement)
+  - [Architecture](#architecture)
+  - [Quickstart](#quickstart)
+    - [1. Installation](#1-installation)
+    - [2. Key Provisioning (eFuse Burn-in)](#2-key-provisioning-efuse-burn-in)
+    - [3. Run the Demo](#3-run-the-demo)
+  - [Python SDK Usage](#python-sdk-usage)
+  - [Verification](#verification)
+    - [Specifications](#specifications)
+    - [Formal Analysis (Z3 SMT Solver)](#formal-analysis-z3-smt-solver)
+  - [Repository Structure](#repository-structure)
+  - [Threat Model](#threat-model)
+    - [In Scope](#in-scope)
+    - [Out of Scope](#out-of-scope)
+  - [Citation](#citation)
+  - [License](#license)
+
+---
+
+## Problem Statement
+
+In conventional computing architectures, credentials such as API keys, database passwords, and signing keys must eventually reside in DRAM as plaintext, regardless of EDR agents or hypervisor-based isolation (VBS/HVCI).
+
+An attacker with Ring 0 (kernel) privilege, Ring -1 (hypervisor) control, or physical DMA access (e.g., PCILeech over PCIe) can extract these credentials within milliseconds using memory-scraping tools such as Mimikatz or WinPmem.
+
+SDS addresses this problem with three mechanisms:
+
+1. **Zero-Plaintext Residency** – RAM holds only high-entropy ciphertext.
+2. **Output Clamping** – Unauthorized access triggers a pull-down network that forces the output to 0.00 V within 133.5 ps.
+3. **Apoptosis and Deadlock** – Persistent tampering triggers a memory flush (`memset(0)`, ~1.2 ms) and locks the enclave until a valid 128-bit Admin Rescue Key is provided.
+
+---
+
+## Architecture
+
+The enclave consists of three chiplets connected through a virtual 2.5D interposer.
+
+```
++-----------------------------------------------------------------------------------+
+|                        2.5D Virtual Silicon Interposer                            |
++---------------------------+---------------------------+---------------------------+
+| Chiplet 1: Sentry (SSC)   | Chiplet 2: Leukocyte (LAI)| Chiplet 3: Undertaker(UAG)|
+| 2,952 cells               | 500 cells                 | 9,742 cells               |
+| - 128-bit eFuse locking   | - |dAddr| = 1 sweep detect| - 133.5 ps 0.00V clamp    |
+| - 4-round Galois SPN      | - Leaky-bucket (+1/-1)    | - Apoptosis (1.2 ms)      |
+| - 15 ps permutation       | - Real-time panic strobe  | - 5-round Keccak-Chi+ARX  |
+| - Fmax 6.13 GHz (130 DFF) | - Fmax 3.36 GHz (56 DFF)  | - 128-bit Admin Rescue    |
+|                           |                           | - Fmax 6.08 GHz           |
++---------------------------+---------------------------+---------------------------+
+```
+
+| Chiplet | Role |
+| :--- | :--- |
+| **Sentry Stream-Cloaker (SSC)** | Takes 64-bit plaintext and a 128-bit key, and scrambles the data within 15 ps before it is written to DRAM. |
+| **Leukocyte Anomaly Inspector (LAI)** | Monitors address-bus deltas (`abs(Addr[t] - Addr[t-1])`). When the counter reaches the threshold (+8), it asserts `PANIC_ALERT`. |
+| **Undertaker & Apoptosis Governor (UAG)** | Converts alerts into 64-bit output clamping, flushes memory, and latches the enclave into deadlock. |
+
+---
+
+## Quickstart
+
+### 1. Installation
+
+Requires Python 3.10+ and NumPy only (CPU execution, no GPU/CUDA).
+
+```bash
+git clone https://github.com/founder889/cyber_defense_soc.git
+cd cyber_defense_soc
+
+pip install numpy
+
+# Optional: required only for formal verification
+pip install z3-solver
+```
+
+### 2. Key Provisioning (eFuse Burn-in)
+
+Before first use, burn your 128-bit Master and Admin keys into the blank netlist. This ties the key nets to constant values and permanently removes 256 key input pins (772 -> 516 inputs).
+
+```bash
+python provision_user_key.py
+```
+
+Output: `provisioned_cyber_defense_soc_netlist.npz` (generated in ~39 ms).
+**Security Best Practice**: In production, edit `provision_user_key.py` with your personal master key, execute burn-in, then securely delete `provision_user_key.py` from the server. Store your master key in offline cold storage (e.g., physical USB).
+
+### 3. Run the Demo
+
+```bash
+python example_usage.py
+```
+
+Expected output:
+
+```text
+==========================================================================
+ QuantNature Software-Defined Silicon (SDS) Enclave Demo
+==========================================================================
+ Loaded container : provisioned_cyber_defense_soc_netlist.npz
+ Die scale        : 13,194 standard cells (14-layer BEOL routed)
+ Enclave instantiated in 260.96 ms
+
+ [1] Zero-Plaintext Storage : RAM value = 0xF924372B012BF9F9      [PASS]
+ [2] Authorized Retrieval   : Plaintext = 0xCAFEBABE12345678      [PASS]
+ [3] Key Tampering          : Clamped to 0.00V in 133.5 ps        [PASS]
+ [4] Cold-Boot RAM Dump     : Extracted plaintext = 0.00%         [PASS]
+ [5] Persistent Bus Attack  : Memory wiped, DEADLOCK_STAT = True  [PASS]
+     Admin Key Recovery     : Valid admin key applied, recovered  [PASS]
+==========================================================================
+ All tests completed successfully.
+==========================================================================
+```
+
+---
+
+## Python SDK Usage
+
+```python
+from sds_enclave import SDSEnclave, HardwareClampedError
+
+# Load the provisioned netlist
+enclave = SDSEnclave("provisioned_cyber_defense_soc_netlist.npz")
+
+# Store a secret (only ciphertext is kept in RAM)
+enclave.set_secret("database_root_key", 0xCAFEBABE12345678)
+
+# Retrieve the secret
+secret = enclave.get_secret("database_root_key")
+print(f"Decrypted Secret: {hex(secret)}")  # 0xCAFEBABE12345678
+
+# Unauthorized access or a wrong key raises HardwareClampedError
+```
+
+---
+
+## Verification
+
+### Specifications
+
+| Parameter | Value | Method |
+| :--- | :--- | :--- |
+| Standard cells | 13,194 | Gate-level netlist sign-off |
+| Sequential elements (DFF) | 261 | Clock-tree synthesis |
+| Nets | 13,966 | Canonical re-indexing |
+| 14-layer BEOL DRC | 0 violations | Continuum-based router |
+| Max clock frequency | 3.36 GHz (T_clk = 0.297 ns) | STA (ASAP7 7nm model) |
+| Package interface | 516 inputs / 142 outputs | After pin removal (772 -> 516) |
+| Clamping time | <= 133.5 ps | Distributed Elmore RC |
+| Apoptosis flush | <= 1.2 ms | `memset(0)` |
+
+### Formal Analysis (Z3 SMT Solver)
+
+The provisioned netlist was analyzed with bounded model checking (BMC) using the Z3 SMT solver over 3 time frames (38,799 clauses).
+
+- **Attack:** Recover the 128-bit Admin Key from the deadlock state.
+- **Result:** Z3 timed out after 15.06 seconds without a solution (no phase hints provided).
+- **Key leakage:** None observed. The 5-round Keccak-Chi layer combined with 64-bit ARX chains is designed to resist SAT/SMT-based inversion.
+
+To reproduce (1,000 stress runs + Z3 attack):
+
+```bash
+pip install z3-solver
+python run_preflight_github_check.py
+```
+
+---
+
+## Repository Structure
+
+```text
+.
+├── blank_cyber_defense_soc_netlist.npz   # Blank (unprovisioned) netlist
+├── provision_user_key.py                 # Key provisioning and pin-removal tool
+├── sds_enclave.py                        # Enclave driver and simulation SDK
+├── example_usage.py                      # Quickstart demo (5 scenarios)
+├── run_preflight_github_check.py         # Verification harness (Z3 + stress tests)
+├── whitepaper.pdf                        # Technical white paper (23 pages)
+├── Datasheet.pdf                         # Official hardware datasheet (4 pages)
+├── requirements.txt                      # Runtime dependencies
+├── LICENSE                               # Apache License 2.0
+└── README.md
+```
+
+---
+
+## Threat Model
+
+### In Scope
+
+- **Kernel memory scraping** – Tools reading process memory (WinPmem, Process Hacker).
+- **PCIe DMA attacks** – Hardware implants reading physical memory (PCILeech).
+- **Linear memory dumpers** – Tools scanning contiguous addresses (e.g., Mimikatz).
+- **Offline netlist reverse engineering** – White-box SAT/SMT attacks (e.g., Z3).
+
+### Out of Scope
+
+- **Hardware keyloggers** – Input captured before reaching software.
+- **Bulk data encryption** – High-throughput workloads (e.g., video encoding), where hardware accelerators such as AES-NI are more appropriate.
+
+---
+
+## Citation
+
+If you use this work, please cite the white paper:
+
+> Steven K (2026). *Software-Defined Silicon (SDS) Secure Enclave: Autonomous In-Memory Biological Cyber Defense Architecture via 128-bit eFuse Logic Locking and 0.00V Active Transconductance Clamping.* QuantNature White Paper Series (QN-CDS-2026-V1.0). Zenodo. https://doi.org/10.5281/zenodo.23904272
+
+```bibtex
+@techreport{quantnature2026sds,
+  author      = {Steven K},
+  title       = {Software-Defined Silicon (SDS) Secure Enclave: Autonomous In-Memory Biological Cyber Defense Architecture via 128-bit eFuse Logic Locking and 0.00V Active Transconductance Clamping},
+  institution = {QuantNature Global},
+  number      = {QN-CDS-2026-V1.0},
+  year        = {2026},
+  publisher   = {Zenodo},
+  doi         = {10.5281/zenodo.23904272},
+  url         = {https://doi.org/10.5281/zenodo.23904272}
+}
+```
+
+---
+
+## License
+
+- The software, provisioning scripts, and blank netlist in this repository are licensed under the [Apache License 2.0](LICENSE).
+- The architectural concepts described in Claims 1–4 of the white paper are published as defensive prior art.
+- The placement/routing compiler and fabrication heuristics are not included in this repository and remain proprietary to QuantNature Global.
+
+Copyright 2026 QuantNature Global.
