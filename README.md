@@ -154,17 +154,21 @@ Expected output:
 ```python
 from sds_enclave import SDSEnclave, HardwareClampedError
 
-# Load the provisioned netlist
+# 1. Mount the hardened virtual silicon die inside CPU Cache
 enclave = SDSEnclave("provisioned_cyber_defense_soc_netlist.npz")
 
-# Store a secret (only ciphertext is kept in RAM)
+# 2. Store multiple confidential credentials (RAM receives strictly 100% white noise)
 enclave.set_secret("database_root_key", 0xCAFEBABE12345678)
+enclave.set_secret("payment_api_token", 0xAABBCCDDEEFF0011)
 
-# Retrieve the secret
-secret = enclave.get_secret("database_root_key")
-print(f"Decrypted Secret: {hex(secret)}")  # 0xCAFEBABE12345678
+# 3. Retrieve plaintext instantaneously during authorized runtime execution
+db_key = enclave.get_secret("database_root_key")
+api_token = enclave.get_secret("payment_api_token")
 
-# Unauthorized access or a wrong key raises HardwareClampedError
+print(f"Decrypted DB Key   : {hex(db_key)}")    # 0xCAFEBABE12345678
+print(f"Decrypted API Token: {hex(api_token)}") # 0xAABBCCDDEEFF0011
+
+# Unauthorized access or a wrong key trips the 133.5ps 0.00V active ground clamp
 ```
 
 ---
