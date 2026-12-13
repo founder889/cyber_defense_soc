@@ -6,7 +6,7 @@
 
 **Autonomous In-Memory Cyber Defense Architecture via 128-bit eFuse Logic Locking and Active Output Clamping**
 
-The **Unified Cyber Defense System-on-Package (UCD-SoC)** is a reference implementation of **Software-Defined Silicon (SDS)**, an architecture that instantiates a standard-cell digital circuit netlist inside host processor cache (L2/L3) and executes it as a self-contained security enclave.
+The **Unified Cyber Defense System-on-Package** is a reference implementation of **Software-Defined Silicon (SDS)**, an architecture that instantiates a standard-cell digital circuit netlist inside host processor cache (L2/L3) and executes it as a self-contained security enclave.
 
 The enclave is designed to:
 
