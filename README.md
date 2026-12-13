@@ -1,6 +1,6 @@
 # Software-Defined Silicon (SDS) Secure Enclave
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23904272.svg)](https://doi.org/10.5281/zenodo.25126219)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25126219.svg)](https://doi.org/10.5281/zenodo.25126219)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-orange.svg)](LICENSE)
 
