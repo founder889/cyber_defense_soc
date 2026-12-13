@@ -134,14 +134,14 @@ Expected output:
 ==========================================================================
  Loaded container : provisioned_cyber_defense_soc_netlist.npz
  Die scale        : 13,194 standard cells (14-layer BEOL routed)
- Enclave instantiated in 260.96 ms
+ Enclave instantiated in 262.32 ms
 
- [1] Zero-Plaintext Storage : RAM value = 0xF924372B012BF9F9      [PASS]
+ [1] Zero-Plaintext Storage : RAM value = 0x35A0FC7B8D0EB1C1      [PASS]
  [2] Authorized Retrieval   : Plaintext = 0xCAFEBABE12345678      [PASS]
  [3] Key Tampering          : Clamped to 0.00V in 133.5 ps        [PASS]
  [4] Cold-Boot RAM Dump     : Extracted plaintext = 0.00%         [PASS]
- [5] Persistent Bus Attack  : Memory wiped, DEADLOCK_STAT = True  [PASS]
-     Admin Key Recovery     : Valid admin key applied, recovered  [PASS]
+ [5] Persistent Bus Attack  : Deadlock at Cycle +1, STAT = True   [PASS]
+     Admin Key Recovery     : Fake denied, genuine key restored   [PASS]
 ==========================================================================
  All tests completed successfully.
 ==========================================================================
