@@ -1,6 +1,6 @@
 # Software-Defined Silicon (SDS) Secure Enclave
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23904272.svg)](https://doi.org/10.5281/zenodo.23904272)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23904272.svg)](https://doi.org/10.5281/zenodo.25126219)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-orange.svg)](LICENSE)
 
@@ -237,7 +237,7 @@ python run_preflight_github_check.py
 
 If you use this work, please cite the white paper:
 
-> Steven K (2026). *Software-Defined Silicon (SDS) Secure Enclave: Autonomous In-Memory Biological Cyber Defense Architecture via 128-bit eFuse Logic Locking and 0.00V Active Transconductance Clamping.* QuantNature White Paper Series (QN-CDS-2026-V1.0). Zenodo. https://doi.org/10.5281/zenodo.23904272
+> Steven K (2026). *Software-Defined Silicon (SDS) Secure Enclave: Autonomous In-Memory Biological Cyber Defense Architecture via 128-bit eFuse Logic Locking and 0.00V Active Transconductance Clamping.* QuantNature White Paper Series (QN-CDS-2026-V1.0). Zenodo. https://doi.org/10.5281/zenodo.25126219
 
 ```bibtex
 @techreport{quantnature2026sds,
@@ -247,8 +247,8 @@ If you use this work, please cite the white paper:
   number      = {QN-CDS-2026-V1.0},
   year        = {2026},
   publisher   = {Zenodo},
-  doi         = {10.5281/zenodo.23904272},
-  url         = {https://doi.org/10.5281/zenodo.23904272}
+  doi         = {10.5281/zenodo.25126219},
+  url         = {https://doi.org/10.5281/zenodo.25126219}
 }
 ```
 
