@@ -13,6 +13,19 @@ The enclave is designed to:
 - Keep no plaintext secrets in RAM (Zero-Plaintext Invariant).
 - Clamp the output bus to 0.00 V within 133.5 ps on unauthorized access.
 
+### Why this matters in the AI-agent era
+
+AI agents and LLM applications run on API keys, access tokens, and signing
+keys. Those secrets eventually sit in host memory as plaintext — and an
+attacker who reaches that memory (kernel-level malware, a compromised
+hypervisor, or DMA hardware such as PCILeech) does not need to break the
+model at all. They just scrape the keys and walk away as the agent.
+
+SDS is a defense layer below the software stack: it keeps secrets out of
+RAM in plaintext form, so credential scraping, memory dumping, and DMA
+attacks find only ciphertext. Model safety decides what an agent *says*;
+this decides whether its keys can be *stolen*.
+
 ---
 
 ## Table of Contents
