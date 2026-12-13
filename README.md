@@ -54,7 +54,20 @@ SDS addresses this problem with three mechanisms:
 
 ## Architecture
 
-The enclave consists of three chiplets connected through a virtual 2.5D interposer.
+<p align="center">
+  <img src="assets/soc_architecture.png" alt="UCD-SoC Architecture Blueprint" width="900">
+  <br>
+  <em>Figure: Architectural Blueprint of the 3-Tier Multi-Chiplet UCD-SoC across the 2.5D Zero-Ohm Virtual Interposer.</em>
+</p>
+
+The enclave consists of three independently verified standard-cell virtual dies interconnected via an ephemeral **2.5D Zero-Ohm Virtual Interposer ($\tau_{\text{RDL}} \equiv 0.00\,\text{ns}$, $R \equiv 0.00\,\Omega$)**:
+
+- **Chiplet 1: Sentry (SSC)**: Autonomous line-rate cryptographic cloaker ($2,952$ cells). Scrambles bi-directional data streams within $15\,\text{ps}$ using 4-round non-linear Galois diffusion and Keccak-Chi trapdoor logic locking against a 128-bit eFuse reference.
+- **Chiplet 2: Leukocyte (LAI)**: Unreflective continuous bus sentinel ($500$ cells). Tracks address differentials ($|\Delta\text{Addr}| \equiv 1$) and high-frequency DMA burst surges, firing an instantaneous zero-delay panic strobe (`PANIC_ALERT = 1.10V`) at Step +8.
+- **Chiplet 3: Undertaker (UAG)**: Executioner and self-healing anchor ($9,742$ cells). Shorts all 64 output data nets directly to $0.00\,\text{V}$ ($V_{ss}$) within $133.5\,\text{ps}$ via active transconductance clamping, executes cellular apoptosis (`memset(0)` in $1.2\,\text{ms}$), and latches permanent Circuit-SAT deadlock until an authorized 128-bit Admin Rescue Key is injected.
+- **Hermetic Pin-Cutting Transformation**: The $256$ One-Time Programmable (eFuse) programming pads are permanently welded to internal power rails ($V_{dd}/V_{ss}$) during in-situ burn-in and excised from the package interface (**772 In $\to$ 516 Operational Pins**), physically eliminating external access pins.
+
+The same three chiplets are summarized in text form below:
 
 ```
 +-----------------------------------------------------------------------------------+
