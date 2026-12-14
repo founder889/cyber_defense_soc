@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the white paper."
+title: "Software-Defined Silicon (SDS) Secure Enclave: Autonomous In-Memory Biological Cyber Defense Architecture via 128-bit eFuse Logic Locking and 0.00V Active Transconductance Clamping"
+type: software
+authors:
+  - name: "Steven K"
+    affiliation: "QuantNature Global"
+repository-code: "https://github.com/founder889/cyber_defense_soc"
+url: "https://doi.org/10.5281/zenodo.25126219"
+doi: "10.5281/zenodo.25126219"
+license: Apache-2.0
+keywords:
+  - hardware-security
+  - cyber-defense
+  - in-memory-security
+  - zero-plaintext
+  - logic-locking
+  - anti-dma
+  - ai-security
+  - credential-protection
+  - memory-security
+  - dma-attack
+preferred-citation:
+  type: report
+  title: "Software-Defined Silicon (SDS) Secure Enclave: Autonomous In-Memory Biological Cyber Defense Architecture via 128-bit eFuse Logic Locking and 0.00V Active Transconductance Clamping"
+  authors:
+    - name: "Steven K"
+      affiliation: "QuantNature Global"
+  year: 2026
+  doi: "10.5281/zenodo.25126219"
+  url: "https://doi.org/10.5281/zenodo.25126219"
