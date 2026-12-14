@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: 7b8b407d4f7f9f8c046767ccdef8cce563d0802e)
 """
 ================================================================================
  [QuantNature SDS] 3-MINUTE QUICKSTART & LIVE SECURITY DEMO
@@ -104,7 +105,7 @@ def main():
     print(f" • [Raw Memory Dump ] Stolen Bytes : 0x{dumped_hex}")
     has_leak = original_hex in dumped_hex
     assert not has_leak, "Security Violation: Plaintext leaked into DRAM dump!"
-    print(f" • [Leakage Analysis] Plaintext Exposure Rate = 0.00% (Mutual Information I(P;M) ≡ 0 ✅)")
+    print(f" • [Leakage Analysis] Plaintext string not found in dump (0.00% direct exposure in this test)")
 
     # ─── 6. Persistent Assault, Apoptosis & Self-Healing ───
     print_separator("[Scenario 5] Persistent Assault, Apoptosis & Self-Healing")

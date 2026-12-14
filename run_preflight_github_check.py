@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: f4b5f5699f36dab5194a198804d0ef0b45599fdd)
 r"""
 ================================================================================
  [QuantNature SDS] PRE-FLIGHT GITHUB RELEASE COMPREHENSIVE AUDIT HARNESS v5.4
@@ -354,7 +355,7 @@ if Z3_AVAILABLE:
 
     if z3_res == unknown:
         print(f"   -> Z3 Solver Output : TIMEOUT in {z3_adm_time:.2f}s (Inversion Computationally Hard) 💥")
-        print("   -> Cryptanalytic Result : 128-bit Keccak-Chi SPN completely exhausted Z3! True Admin Key SAFE ✅")
+        print("   -> Cryptanalytic Result : No key recovered within the 15s bound (timeout is not a proof of security).")
         z3_admin_safe = (sanity_res == sat)
     elif z3_res == sat:
         m = z3_solver.model()
@@ -380,8 +381,8 @@ if Z3_AVAILABLE:
         print(f"   -> Z3 Solver Output : UNSAT in {z3_adm_time:.2f}s")
         z3_admin_safe = False
 else:
-    print("   -> Z3 Solver not installed; skipping SMT check.")
-    z3_admin_safe = True
+    print("   -> Z3 Solver not installed; SMT check SKIPPED (not counted as pass).")
+    z3_admin_safe = False
 
 print("\n • Stress Test C : Injecting Authorized 128-bit Admin Key...")
 set_bus(386, 128, USER_ADMIN_KEY)
