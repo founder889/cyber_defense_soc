@@ -162,7 +162,7 @@ Expected output:
 
 ### 4. Terminal
 
-Inspect what the `.npz` netlist contains (array names, shapes, SHA-256; nothing is executed):
+Inspect what the `.npz` netlist contains (array names, shapes, SHA-256; nothing is executed). The SHA-256 shown is the hash of the public blank netlist file, not a key:
 
 ```bash
 python inspect_netlist.py blank_cyber_defense_soc_netlist.npz
