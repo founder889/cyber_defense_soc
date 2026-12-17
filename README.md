@@ -8,6 +8,20 @@
 
 [Watch with English narration (MP4)](assets/terminal-demo.mp4)
 
+## Quick Start
+
+```bash
+git clone https://github.com/founder889/cyber_defense_soc.git
+cd cyber_defense_soc
+pip install -r requirements.txt
+python src/provision_user_key.py
+python terminal.py
+```
+
+Then in the terminal: `mount`, `write`, `read`, `status`, `dismantle`.
+
+![Terminal](assets/terminal-screenshot.png)
+
 **Autonomous In-Memory Cyber Defense Architecture via 128-bit eFuse Logic Locking and Active Output Clamping**
 
 The **Unified Cyber Defense System-on-Package** is a reference implementation of **Software-Defined Silicon (SDS)**, an architecture that instantiates a standard-cell digital circuit netlist inside host processor cache (L2/L3) and executes it as a self-contained security enclave.
