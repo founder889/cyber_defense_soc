@@ -71,24 +71,18 @@ this decides whether its keys can be *stolen*.
 
 ## Table of Contents
 
-- [Software-Defined Silicon (SDS) Secure Enclave](#software-defined-silicon-sds-secure-enclave)
-  - [Table of Contents](#table-of-contents)
-  - [Problem Statement](#problem-statement)
-  - [Architecture](#architecture)
-  - [Quickstart](#quickstart)
-    - [1. Installation](#1-installation)
-    - [2. Key Provisioning (eFuse Burn-in)](#2-key-provisioning-efuse-burn-in)
-    - [3. Run the Demo](#3-run-the-demo)
-  - [Python SDK Usage](#python-sdk-usage)
-  - [Verification](#verification)
-    - [Specifications](#specifications)
-    - [Formal Analysis (Z3 SMT Solver)](#formal-analysis-z3-smt-solver)
-  - [Repository Structure](#repository-structure)
-  - [Threat Model](#threat-model)
-    - [In Scope](#in-scope)
-    - [Out of Scope](#out-of-scope)
-  - [Citation](#citation)
-  - [License](#license)
+- [Quick Start](#quick-start)
+  - [Terminal](#terminal)
+  - [Demo](#demo)
+  - [Inspect the netlist](#inspect-the-netlist)
+- [Problem Statement](#problem-statement)
+- [Architecture](#architecture)
+- [Python SDK Usage](#python-sdk-usage)
+- [Verification](#verification)
+- [Repository Structure](#repository-structure)
+- [Threat Model](#threat-model)
+- [Citation](#citation)
+- [License](#license)
 
 ---
 
