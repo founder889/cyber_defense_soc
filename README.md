@@ -144,10 +144,12 @@ The same three chiplets are summarized in text form below:
 ## Python SDK Usage
 
 ```python
+import sys
+sys.path.insert(0, "src")
 from sds_enclave import SDSEnclave, HardwareClampedError
 
 # 1. Mount the hardened virtual silicon die inside CPU Cache
-enclave = SDSEnclave("provisioned_cyber_defense_soc_netlist.npz")
+enclave = SDSEnclave("src/provisioned_cyber_defense_soc_netlist.npz")
 
 # 2. Store multiple confidential credentials (RAM receives strictly 100% white noise)
 enclave.set_secret("database_root_key", 0xCAFEBABE12345678)
