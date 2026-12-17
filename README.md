@@ -4,6 +4,10 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-orange.svg)](LICENSE)
 
+![Terminal demo](assets/terminal-demo.gif)
+
+[Watch with English narration (MP4)](assets/terminal-demo.mp4)
+
 **Autonomous In-Memory Cyber Defense Architecture via 128-bit eFuse Logic Locking and Active Output Clamping**
 
 The **Unified Cyber Defense System-on-Package** is a reference implementation of **Software-Defined Silicon (SDS)**, an architecture that instantiates a standard-cell digital circuit netlist inside host processor cache (L2/L3) and executes it as a self-contained security enclave.
