@@ -10,6 +10,8 @@
 
 ## Quick Start
 
+### Terminal
+
 ```bash
 git clone https://github.com/founder889/cyber_defense_soc.git
 cd cyber_defense_soc
@@ -18,9 +20,30 @@ python src/provision_user_key.py
 python terminal.py
 ```
 
-Then in the terminal: `mount`, `write`, `read`, `status`, `dismantle`.
+Then in the terminal:
+
+```text
+mount
+write 0x20000040 0xCAFEBABE12345678
+read 0x20000040
+status
+dismantle
+```
 
 ![Terminal](assets/terminal-screenshot.png)
+
+### Demo
+
+```bash
+python src/example_usage.py
+```
+
+### Inspect the netlist
+
+```bash
+python src/inspect_netlist.py src/blank_cyber_defense_soc_netlist.npz
+python src/cli.py inspect
+```
 
 **Autonomous In-Memory Cyber Defense Architecture via 128-bit eFuse Logic Locking and Active Output Clamping**
 
@@ -123,93 +146,6 @@ The same three chiplets are summarized in text form below:
 ---
 
 > **Note on Reference Implementation**: This repository provides a **Gate-Level Functional Reference Simulator** in Python/NumPy to demonstrate digital logic determinism and Microsoft Z3 SMT inversion resistance. The open-source provisioner executes 1:1 rail tie-off and hermetic pin-cutting (772 -> 516 pins); proprietary in-memory topological netlist absorption and native sub-nanosecond Compiled-Code Silicon (CCS) runtimes are part of QuantNature's enterprise pipeline.
-
-## Quickstart
-
-### 1. Installation
-
-Requires Python 3.10+ and NumPy only (CPU execution, no GPU/CUDA).
-
-```bash
-git clone https://github.com/founder889/cyber_defense_soc.git
-cd cyber_defense_soc
-
-pip install numpy
-
-# Optional: required only for formal verification
-pip install z3-solver
-```
-
-### 2. Key Provisioning (eFuse Burn-in)
-
-Before first use, burn your 128-bit Master and Admin keys into the blank netlist. This ties the key nets to constant values and permanently removes 256 key input pins (772 -> 516 inputs).
-
-```bash
-python src/provision_user_key.py
-```
-
-Output: `provisioned_cyber_defense_soc_netlist.npz` (generated in ~39 ms).
-**Security Best Practice**: In production, edit `provision_user_key.py` with your personal master key, execute burn-in, then securely delete `provision_user_key.py` from the server. Store your master key in offline cold storage (e.g., physical USB).
-
-### 3. Run the Demo
-
-```bash
-python src/example_usage.py
-```
-
-Expected output:
-
-```text
-==========================================================================
- QuantNature Software-Defined Silicon (SDS) Enclave Demo
-==========================================================================
- Loaded container : provisioned_cyber_defense_soc_netlist.npz
- Die scale        : 13,194 standard cells (14-layer BEOL routed)
- Enclave instantiated in 262.32 ms
-
- [1] Zero-Plaintext Storage : RAM value = 0x35A0FC7B8D0EB1C1      [PASS]
- [2] Authorized Retrieval   : Plaintext = 0xCAFEBABE12345678      [PASS]
- [3] Key Tampering          : Clamped to 0.00V in 133.5 ps        [PASS]
- [4] Cold-Boot RAM Dump     : Extracted plaintext = 0.00%         [PASS]
- [5] Persistent Bus Attack  : Deadlock at Cycle +1, STAT = True   [PASS]
-     Admin Key Recovery     : Fake denied, genuine key restored   [PASS]
-==========================================================================
- All tests completed successfully.
-==========================================================================
-```
-
-### 4. Terminal
-
-Inspect what the `.npz` netlist contains (array names, shapes, SHA-256; nothing is executed). The SHA-256 shown is the hash of the public blank netlist file, not a key:
-
-```bash
-python src/inspect_netlist.py src/blank_cyber_defense_soc_netlist.npz
-```
-
-Or use the CLI wrapper:
-
-```bash
-python src/cli.py inspect    # show .npz contents
-python src/cli.py provision  # burn eFuse keys
-python src/cli.py demo       # run example_usage.py
-python src/cli.py check      # run preflight check (slow)
-```
-
-Interactive terminal:
-
-```bash
-python terminal.py
-```
-
-```text
-sds-enclave> mount
-sds-enclave> write 0x20000040 0xCAFEBABE12345678
-sds-enclave> read 0x20000040
-sds-enclave> status
-sds-enclave> dismantle
-```
-
----
 
 ## Python SDK Usage
 
