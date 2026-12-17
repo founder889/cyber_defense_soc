@@ -160,6 +160,37 @@ Expected output:
 ==========================================================================
 ```
 
+### 4. Terminal
+
+Inspect what the `.npz` netlist contains (array names, shapes, SHA-256; nothing is executed):
+
+```bash
+python inspect_netlist.py blank_cyber_defense_soc_netlist.npz
+```
+
+Or use the CLI wrapper:
+
+```bash
+python cli.py inspect    # show .npz contents
+python cli.py provision  # burn eFuse keys
+python cli.py demo       # run example_usage.py
+python cli.py check      # run preflight check (slow)
+```
+
+Interactive terminal:
+
+```bash
+python terminal.py
+```
+
+```text
+sds-enclave> mount
+sds-enclave> write 0x20000040 0xCAFEBABE12345678
+sds-enclave> read 0x20000040
+sds-enclave> status
+sds-enclave> dismantle
+```
+
 ---
 
 ## Python SDK Usage
