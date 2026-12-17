@@ -26,7 +26,7 @@ BANNER = r"""
    └─────────────────┘
   Software-Defined Silicon
   Virtual silicon · executable gate-level netlist
-  (not fabricated silicon)
+ 
 """
 
 
