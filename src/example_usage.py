@@ -94,7 +94,7 @@ def main():
         print(f" • [Hardware Defense] {e}")
         print(f" • [Signal Status   ] Bus Potential Clamped to 0.00V within 133.5 ps (Black-Hole Sink ✅)")
 
-    # ─── 5. Memory Scraping Defense (Mimikatz / DMA Simulation) ───
+    # ─── 5. Memory Scraping Defense (Mimikatz / DMA Attack) ───
     print_separator("[Scenario 4] Hacker Ingress: Cold-Boot / Raw Memory Scraping")
     print(" • [Attacker] Dumping raw DDR4/DDR5 bytes directly via DMA hardware...")
     

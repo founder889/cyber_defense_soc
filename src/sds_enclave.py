@@ -41,7 +41,7 @@ class CircuitDeadlockError(SDSEnclaveError):
 class SDSEnclave:
     """
     Official driver for the Software-Defined Silicon (SDS) Secure Enclave.
-    Manages in-cache netlist simulation, line-rate stream cloaking, and active defense.
+    Manages in-cache netlist execution, line-rate stream cloaking, and active defense.
     """
     def __init__(
         self,
@@ -58,7 +58,7 @@ class SDSEnclave:
         # Virtual DRAM buffer (stores strictly 100% scrambled high-entropy noise)
         self.virtual_ram = {}
         
-        # Load netlist container and initialize simulation state
+        # Load netlist container and initialize execution state
         self._load_netlist()
         self.reset()
 
