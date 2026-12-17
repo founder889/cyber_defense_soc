@@ -131,7 +131,7 @@ pip install z3-solver
 Before first use, burn your 128-bit Master and Admin keys into the blank netlist. This ties the key nets to constant values and permanently removes 256 key input pins (772 -> 516 inputs).
 
 ```bash
-python provision_user_key.py
+python src/provision_user_key.py
 ```
 
 Output: `provisioned_cyber_defense_soc_netlist.npz` (generated in ~39 ms).
@@ -140,7 +140,7 @@ Output: `provisioned_cyber_defense_soc_netlist.npz` (generated in ~39 ms).
 ### 3. Run the Demo
 
 ```bash
-python example_usage.py
+python src/example_usage.py
 ```
 
 Expected output:
@@ -169,16 +169,16 @@ Expected output:
 Inspect what the `.npz` netlist contains (array names, shapes, SHA-256; nothing is executed). The SHA-256 shown is the hash of the public blank netlist file, not a key:
 
 ```bash
-python inspect_netlist.py blank_cyber_defense_soc_netlist.npz
+python src/inspect_netlist.py src/blank_cyber_defense_soc_netlist.npz
 ```
 
 Or use the CLI wrapper:
 
 ```bash
-python cli.py inspect    # show .npz contents
-python cli.py provision  # burn eFuse keys
-python cli.py demo       # run example_usage.py
-python cli.py check      # run preflight check (slow)
+python src/cli.py inspect    # show .npz contents
+python src/cli.py provision  # burn eFuse keys
+python src/cli.py demo       # run example_usage.py
+python src/cli.py check      # run preflight check (slow)
 ```
 
 Interactive terminal:
@@ -248,7 +248,7 @@ To reproduce (1,000 stress runs + Z3 attack):
 
 ```bash
 pip install z3-solver
-python run_preflight_github_check.py
+python src/run_preflight_github_check.py
 ```
 
 ---
@@ -257,17 +257,18 @@ python run_preflight_github_check.py
 
 ```text
 .
-├── assets/
-│   └── soc_architecture.png              # UCD-SoC architecture diagram
-├── blank_cyber_defense_soc_netlist.npz   # Blank (unprovisioned) netlist
-├── provision_user_key.py                 # Key provisioning and pin-removal tool
-├── sds_enclave.py                        # Enclave driver and simulation SDK
-├── example_usage.py                      # Quickstart demo (5 scenarios)
-├── run_preflight_github_check.py         # Verification harness (Z3 + stress tests)
-├── docs/CDS_Cyber_Defense_SoC_V1.0.pdf        # Technical white paper (23 pages)
-├── docs/CDS_Datasheet.pdf                     # Official hardware datasheet (4 pages)
-├── requirements.txt                      # Runtime dependencies
-├── LICENSE                               # Apache License 2.0
+├── terminal.py                           # Interactive terminal (start here)
+├── src/
+│   ├── blank_cyber_defense_soc_netlist.npz
+│   ├── provision_user_key.py
+│   ├── sds_enclave.py
+│   ├── cli.py / inspect_netlist.py
+│   ├── example_usage.py
+│   └── run_preflight_github_check.py
+├── assets/                               # Diagram, logo, demo video
+├── docs/                                 # White paper + datasheet PDFs
+├── requirements.txt
+├── LICENSE
 └── README.md
 ```
 
