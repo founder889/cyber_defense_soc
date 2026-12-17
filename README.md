@@ -139,7 +139,7 @@ The same three chiplets are summarized in text form below:
 
 ---
 
-> **Note on Reference Implementation**: This repository provides a **Gate-Level Functional Reference Simulator** in Python/NumPy to demonstrate digital logic determinism and Microsoft Z3 SMT inversion resistance. The open-source provisioner executes 1:1 rail tie-off and hermetic pin-cutting (772 -> 516 pins); proprietary in-memory topological netlist absorption and native sub-nanosecond Compiled-Code Silicon (CCS) runtimes are part of QuantNature's enterprise pipeline.
+> **Note on Reference Implementation**: This repository provides a **Virtual silicon running an executable gate-level netlist** in Python/NumPy to demonstrate digital logic determinism and Microsoft Z3 SMT inversion resistance. The open-source provisioner executes 1:1 rail tie-off and hermetic pin-cutting (772 -> 516 pins); proprietary in-memory topological netlist absorption and native sub-nanosecond Compiled-Code Silicon (CCS) runtimes are part of QuantNature's enterprise pipeline.
 
 ## Python SDK Usage
 

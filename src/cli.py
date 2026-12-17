@@ -25,7 +25,7 @@ BANNER = r"""
  ──┤  SDS ENCLAVE    ├──
    └─────────────────┘
   Software-Defined Silicon
-  Reference netlist + simulator
+  Virtual silicon · executable gate-level netlist
   (not fabricated silicon)
 """
 

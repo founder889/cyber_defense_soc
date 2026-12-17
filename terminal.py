@@ -296,7 +296,7 @@ def print_splash(die_name: str, is_provisioned: bool, term_caps: tuple[bool, int
     right_lines += [
         "",
         f"  {BOLD}{WHITE}SOFTWARE-DEFINED SILICON (SDS) ENCLAVE{RESET}",
-        f"  {GRAY}Reference netlist + simulator (not fabricated silicon){RESET}",
+        f"  {GRAY}Virtual silicon · executable gate-level netlist (not fabricated silicon){RESET}",
         f"  {CYAN}──────────────────────────────────────────────────────{RESET}",
         f"  {INDIGO}●{RESET} {GRAY}Die Image :{RESET} {WHITE}{die_name}{RESET} [{die_badge}]",
         f"  {BLUE}●{RESET} {GRAY}Modules   :{RESET} {TEAL}Sentry{RESET} · {CYAN}Leukocyte{RESET} · {INDIGO}Undertaker{RESET}",
