@@ -264,8 +264,8 @@ python run_preflight_github_check.py
 ├── sds_enclave.py                        # Enclave driver and simulation SDK
 ├── example_usage.py                      # Quickstart demo (5 scenarios)
 ├── run_preflight_github_check.py         # Verification harness (Z3 + stress tests)
-├── CDS_Cyber_Defense_SoC_V1.0.pdf        # Technical white paper (23 pages)
-├── CDS_Datasheet.pdf                     # Official hardware datasheet (4 pages)
+├── docs/CDS_Cyber_Defense_SoC_V1.0.pdf        # Technical white paper (23 pages)
+├── docs/CDS_Datasheet.pdf                     # Official hardware datasheet (4 pages)
 ├── requirements.txt                      # Runtime dependencies
 ├── LICENSE                               # Apache License 2.0
 └── README.md
