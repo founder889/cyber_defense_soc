@@ -89,6 +89,7 @@ this decides whether its keys can be *stolen*.
 ## Table of Contents
 
 - [Quick Start](#quick-start)
+  - [One-command demo](#one-command-demo)
   - [Terminal](#terminal)
   - [Demo](#demo)
   - [Inspect the netlist](#inspect-the-netlist)
@@ -220,7 +221,8 @@ python src/run_preflight_github_check.py
 
 ```text
 .
-├── terminal.py                           # Interactive terminal (start here)
+├── demo.py                               # One-command first run (start here)
+├── terminal.py                           # Interactive terminal
 ├── src/
 │   ├── blank_cyber_defense_soc_netlist.npz
 │   ├── provision_user_key.py
