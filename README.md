@@ -12,6 +12,21 @@ Watch how the mechanism works (YouTube): https://youtu.be/EexENEaCR2E
 
 ## Quick Start
 
+### One-command demo
+
+```bash
+git clone https://github.com/founder889/cyber_defense_soc.git
+cd cyber_defense_soc
+pip install -r requirements.txt
+python demo.py
+```
+
+Expected output ends with:
+
+```text
+PASS: written value and restored value match.
+```
+
 ### Terminal
 
 ```bash
