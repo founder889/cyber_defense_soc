@@ -302,10 +302,10 @@ with SDSEnclave.mount("provisioned_6tier_soc_3d_die.npz") as enclave:
 
 If you use this work, please cite the technical white paper:
 
-> Steven K (2026). *Software-Defined Silicon (SDS) Secure Enclave: Autonomous In-Memory Biological Cyber Defense Architecture via 128-bit eFuse Logic Locking and 0.00V Active Transconductance Clamping.* QuantNature White Paper Series (QN-CDS-2026-V2.0). Zenodo. https://doi.org/10.5281/zenodo.25526702
+> Steven K (2026). *Software-Defined Silicon (SDS) Secure Enclave: Autonomous In-Memory Biological Cyber Defense Architecture via 128-bit eFuse Logic Locking and 0.00V Active Transconductance Clamping.* QuantNature White Paper Series (QN-CDS-2026-V2.1). Zenodo. https://doi.org/10.5281/zenodo.25526702
 
 ```bibtex
-@techreport{quantnature2026sds_v2,
+@techreport{quantnature2026sds_v2_1,
   author      = {Steven K},
   title       = {Software-Defined Silicon (SDS) Secure Enclave: Autonomous In-Memory Biological Cyber Defense Architecture via 128-bit eFuse Logic Locking and 0.00V Active Transconductance Clamping},
   institution = {QuantNature Global},
