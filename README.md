@@ -46,10 +46,11 @@ python terminal.py
 ```
 
 Terminal commands:
+
 | Command | Description |
 |---|---|
 | `help` | Show available commands |
-| `provision` | Burn 128-bit eFuse keys & cut 256 pins (1147 -> 891) |
+| `provision` | Burn 128-bit eFuse keys & cut 256 pins (1,147 -> 891) |
 | `mount` | Compile/load CCS, pin L3 cache, run ABI+SRI & activate |
 | `write <addr> <value>` | Scramble & commit 64-bit plaintext to encrypted RAM |
 | `read <addr>` | Restore 64-bit plaintext from encrypted RAM slot |
@@ -71,7 +72,7 @@ Terminal commands:
 python src/example_usage.py
 ```
 
-On the first run, `ccs_runtime.py` automatically compiles the topologically levelized netlist and AVX2 Telegrapher FDTD solver into a host-native shared library (`.dll`/`.so`), aligns all silicon state buffers to 64-byte cache lines, locks physical pages (`VirtualLock`/`mlock`), and boots through Tiers 0–5:
+On the first run, `src/ccs_runtime.py` automatically compiles the topologically levelized netlist and AVX2 Telegrapher FDTD solver into a host-native shared library (`.dll`/`.so`/`.dylib`), aligns all silicon state buffers to 64-byte cache lines, locks physical pages (`VirtualLock`/`mlock`), and boots through Tiers 0–5:
 
 - **Scenario 1 & 2:** Zero-plaintext DRAM storage (`0xCAFEBABE12345678` $\to$ `0xB915B703410A79B1`) and bit-exact retrieval.
 - **Scenario 3:** Spoofed key interception with `0.00 V` active transconductance clamping.
@@ -114,8 +115,6 @@ SDS is a defense layer below the software stack: it keeps secrets out of RAM in 
 
 ---
 
----
-
 ## Problem Statement
 
 In conventional computing architectures, credentials such as API keys, database passwords, and signing keys must eventually reside in DRAM as plaintext, regardless of EDR agents or hypervisor-based isolation (VBS/HVCI).
@@ -128,8 +127,6 @@ UCD-SoC v2.0 replaces mutable software branching with hardware circuit invariant
 2. **Zero-Plaintext Residency (SSC)** – Volatile DRAM holds only maximal-entropy ciphertext (`15 ps` combinational Galois SPN).
 3. **Cognitive Zero-Day Recall (HPC)** – 4-slot biomorphic attractor memory with 4-way parallel Hamming CAM detects 1–2 bit mutated attack variants in `<= 133.5 ps`.
 4. **Output Clamping, Apoptosis & Deadlock (LAI + UAG)** – Linear sweeps (`|dAddr| = 1`, Step +8), DMA bursts, or wrong keys force the output bus to `0.00 V` in `<= 133.5 ps`; sustained attacks trigger `memset(0)` apoptosis (`1.2 ms`) and Circuit-SAT deadlock unlocked solely by a 128-bit Admin Key through a 5-round Keccak-Chi + 64-bit ARX trapdoor.
-
----
 
 ---
 
@@ -171,7 +168,7 @@ All six tiers are physically placed on a $120 \times 120 \times 14$ BEOL dielect
 
 ### Compiled-Code Silicon (CCS), L3 Pinning & Telegrapher TDR
 
-`ccs_runtime.py` bridges the 3D netlist and host CPU execution:
+`src/ccs_runtime.py` bridges the 3D netlist and host CPU execution:
 
 1. **Topological Levelization & Cycle Resolution:** Automatically discovers per-tier static rails, topologically sorts all DAG combinational gates (up to 572 logic levels), and resolves cross-tier feedback loops (`SSC <-> LAI`, Tier 0 ring oscillator) deterministically.
 2. **Host-Native C/SIMD Compilation:** Generates C code and auto-compiles via `MSVC cl.exe (/O2 /arch:AVX2)`, `gcc (-O3 -march=native)`, or `clang (-O3)` (supporting x86-64 AVX2/AVX-512 and ARM64 NEON, with Python fallback).
@@ -180,7 +177,7 @@ All six tiers are physically placed on a $120 \times 120 \times 14$ BEOL dielect
 
 ### Full-Folding Provisioning & Hermetic Pin-Cutting
 
-Executing `provision_user_key.py` transforms the public `blank_6tier_soc_3d_die.npz` into a personalized, locked die:
+Executing `src/provision_user_key.py` transforms the public `src/blank_6tier_soc_3d_die.npz` into a personalized, locked die:
 
 - **Rail Tie-Off:** Welds the 128 Master eFuse pads (Tier 2) and 128 Admin eFuse pads (Tier 5) to their respective tier's static internal power/ground rails.
 - **Full Topological Constant Folding:** Propagates constants across all combinational gate types (`INV`, `AND`, `OR`, `XOR`, `MUX2`, `AO22`) until convergence, collapsing **5,573 gates** (`12,633` active cells remaining) so that **zero raw key-bit rail ties remain** in Round 1–4 of the 5-round trapdoor; only the non-invertible compressed verification tags survive.
@@ -188,15 +185,16 @@ Executing `provision_user_key.py` transforms the public `blank_6tier_soc_3d_die.
 
 ---
 
----
-
 ## Python SDK Usage
 
 ```python
+import sys
+sys.path.insert(0, "src")
+
 from sds_enclave_driver import SDSEnclave, EnclaveSecurityBreachError
 
 # 1. Mount into L2/L3 cache (runs Tier 0 ABI framing + Tier 1 AVX2 FDTD TDR pre-flight)
-with SDSEnclave.mount("provisioned_6tier_soc_3d_die.npz") as enclave:
+with SDSEnclave.mount("src/provisioned_6tier_soc_3d_die.npz") as enclave:
 
     # Inspect live L3 cache pinning & tomography metrics
     print(enclave.verify_cache_residency())
@@ -217,8 +215,6 @@ with SDSEnclave.mount("provisioned_6tier_soc_3d_die.npz") as enclave:
 
 # Exiting the context manager forces 0.00V discharge and unlocks physical memory
 ```
-
----
 
 ---
 
@@ -245,10 +241,8 @@ with SDSEnclave.mount("provisioned_6tier_soc_3d_die.npz") as enclave:
   - 3-frame temporal unrolling across `11,492` active combinational gates/frame from the latched deadlock state (`DEADLOCK_ENGAGED == False`).
   - **Model Sanity Check (True Admin Key):** `SAT` (full mathematical reachability confirmed).
   - **Blind SMT Attack (Zero Polarity Hints):** `TIMEOUT in 15.04 s` (`0 / 128` bits recovered).
-- **6-Session Co-Constrained Miter (`step5_multiblock_miter_cryptanalysis.py` / White Paper Section 6.6):**
+- **6-Session Co-Constrained Miter (White Paper Section 6.6):**
   - Unrolling 6 independent recovery sessions (`384` non-linear ARX equations) yields `SAT` in `0.268 s` with the authentic key and exhausts a 15-minute blind search (`TIMEOUT in 900.05 s`) with `0.00%` key leakage.
-
----
 
 ---
 
@@ -271,8 +265,6 @@ with SDSEnclave.mount("provisioned_6tier_soc_3d_die.npz") as enclave:
 
 ---
 
----
-
 ## Repository Structure
 
 ```text
@@ -280,7 +272,7 @@ with SDSEnclave.mount("provisioned_6tier_soc_3d_die.npz") as enclave:
 ├── terminal.py                           # Interactive terminal (start here)
 ├── src/
 │   ├── blank_6tier_soc_3d_die.npz        # Golden Blank 6-Tier 3D Netlist (18,206 gates, zero secrets)
-│   ├── provision_user_key.py             # In-situ 128b eFuse welding, full folding & pin-cutting (1147 -> 891)
+│   ├── provision_user_key.py             # In-situ 128b eFuse welding, full folding & pin-cutting (1,147 -> 891)
 │   ├── ccs_runtime.py                    # Native CCS C/AVX2 compiler, 64B VirtualLock/mlock & Telegrapher FDTD
 │   ├── sds_enclave_driver.py             # Python SDK driver (mount, secure_write/read, remember/recall, rescue)
 │   ├── example_usage.py                  # 5-scenario end-to-end operational quickstart
@@ -293,8 +285,6 @@ with SDSEnclave.mount("provisioned_6tier_soc_3d_die.npz") as enclave:
 ├── LICENSE                               # Apache License 2.0
 └── README.md
 ```
-
----
 
 ---
 
@@ -317,8 +307,6 @@ If you use this work, please cite the technical white paper:
   url         = {https://doi.org/10.5281/zenodo.25526702}
 }
 ```
-
----
 
 ---
 

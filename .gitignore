@@ -6,3 +6,7 @@ src/provisioned_cyber_defense_soc_netlist.npz
 provisioned_cyber_defense_soc_spec.json
 __pycache__/
 *.pyc
+provisioned_6tier_soc_3d_spec.json
+src/provisioned_6tier_soc_3d_spec.json
+.ccs_cache/
+src/.ccs_cache/
