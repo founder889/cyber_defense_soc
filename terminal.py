@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.join(HERE, "src"))
 
 
 def spawn_dark_window() -> bool:
-    """VS Code 하단 터미널 등에서 실행 시, 독립된 새 터미널 창으로 띄웁니다."""
+    """When run from an embedded terminal such as VS Code, relaunch in a standalone terminal window."""
     if "--windowed" in sys.argv or "--here" in sys.argv:
         return False
 
@@ -59,7 +59,7 @@ def spawn_dark_window() -> bool:
     return False
 
 
-# --- 강제 딥 블랙 배경(#0A0D14) + QuantNature 로고 컬러 팔레트 ---
+# --- Forced deep-black background (#0A0D14) + QuantNature logo color palette ---
 BG      = "\033[48;2;10;13;20m"
 RESET   = f"\033[0m{BG}"
 BOLD    = "\033[1m"
@@ -85,7 +85,7 @@ BANNER_LINES = r"""
 
 
 def _query_vt(seq: str, terminator: str, timeout: float = 0.12) -> str:
-    """터미널에 VT 제어 시퀀스를 보내 응답을 안전하게 읽어옵니다."""
+    """Send a VT control sequence to the terminal and safely read the response."""
     if os.name == "nt":
         import msvcrt
         while msvcrt.kbhit():
@@ -136,7 +136,7 @@ def _query_vt(seq: str, terminator: str, timeout: float = 0.12) -> str:
 
 
 def detect_sixel_and_cell() -> tuple[bool, int, int]:
-    """터미널이 SIXEL 그래픽을 지원하는지 및 셀 픽셀 크기를 조회합니다."""
+    """Query whether the terminal supports SIXEL graphics and its cell pixel size."""
     da = _query_vt("\033[c", "c")
     m_da = re.search(r"\033\[\?([0-9;]+)c", da)
     has_sixel = bool(m_da and "4" in m_da.group(1).split(";"))
@@ -153,7 +153,7 @@ def detect_sixel_and_cell() -> tuple[bool, int, int]:
 
 
 def strip_white_bg(img, threshold: int = 210):
-    """PNG 바깥쪽의 흰색 배경을 자동으로 투명 처리합니다."""
+    """Automatically make the white background outside the PNG transparent."""
     w, h = img.size
     px = img.load()
     corners = [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)]
@@ -181,7 +181,7 @@ def strip_white_bg(img, threshold: int = 210):
 
 
 def encode_sixel(img) -> str:
-    """Pillow RGBA 이미지를 고해상도 SIXEL 스트림으로 인코딩합니다."""
+    """Encode a Pillow RGBA image as a high-resolution SIXEL stream."""
     from PIL import Image
 
     px_w, px_h = img.size
@@ -229,7 +229,7 @@ def encode_sixel(img) -> str:
             if not chars:
                 continue
 
-            # RLE 압축
+            # RLE compression
             rle = []
             prev = chars[0]
             run = 1
@@ -254,7 +254,7 @@ def encode_sixel(img) -> str:
 
 
 def render_logo_blocks(img, width: int = 26) -> list[str]:
-    """SIXEL 미지원 터미널용 Half-Block(▀) 폴백 렌더러."""
+    """Half-block fallback renderer for terminals without SIXEL support."""
     from PIL import Image
     resample = getattr(Image, "Resampling", Image).LANCZOS
     height = width if width % 2 == 0 else width + 1
@@ -353,9 +353,9 @@ def print_splash(die_name: str, is_provisioned: bool, term_caps: tuple[bool, int
         print()
 
     if logo_status == "NO_PIL":
-        log("ERR", f"로고 표시를 위해 Pillow 설치가 필요합니다 → {WHITE}pip install pillow{RESET}")
+        log("ERR", f"Pillow is required to display the logo → {WHITE}pip install pillow{RESET}")
     elif logo_status == "NO_FILE":
-        log("ERR", f"logo.png 파일을 찾을 수 없습니다 → {GRAY}{logo_path}{RESET}")
+        log("ERR", f"logo.png file not found → {GRAY}{logo_path}{RESET}")
 
 
 def log(tag: str, msg: str) -> None:
@@ -511,7 +511,7 @@ if __name__ == "__main__":
         import traceback
         traceback.print_exc()
         if "--windowed" in sys.argv:
-            input("\n[!] 오류가 발생했습니다. 창을 닫으려면 Enter를 누르세요...")
+            input("\n[!] An error occurred. Press Enter to close the window...")
     finally:
         sys.stdout.write("\033[0m")
         sys.stdout.flush()
