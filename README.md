@@ -120,6 +120,10 @@ UCD-SoC v2.0 replaces mutable software branching with hardware circuit invariant
 </p>
 
 ### 6-Tier 3D Monolithic Stack
+![Terminal demo](assets/terminal-demo.gif)
+
+[Watch the terminal demo (MP4)](assets/terminal-demo.mp4)
+
 
 All six tiers are physically placed on a $120 \times 120 \times 14$ BEOL dielectric grid ($201,600$ G-Cells) and routed with zero congestion overflow ($\text{TOF} \equiv 0$, $1.2774\text{ m}$ copper wirelength, $F_{\max} = 5.04\text{ GHz}$):
 
