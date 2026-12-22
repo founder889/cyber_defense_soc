@@ -4,13 +4,13 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25526702.svg)](https://doi.org/10.5281/zenodo.25526702) [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/) [![Architecture](https://img.shields.io/badge/Architecture-6--Tier%203D%20Monolithic-9cf.svg)](#architecture) [![BEOL Routing](https://img.shields.io/badge/BEOL%20Routing-14--Layer%20TOF%E2%89%A10-brightgreen.svg)](#verification) [![License](https://img.shields.io/badge/License-Apache%202.0-orange.svg)](LICENSE)
 
-### Chip explanation
+**Chip explanation**
 
 ![Terminal demo](assets/terminal-demo.gif)
 
 [Watch the chip explanation (MP4)](assets/terminal-demo.mp4)
 
-### Terminal usage
+**Terminal usage**
 
 ![Terminal usage](assets/terminal-usage.gif)
 
@@ -39,7 +39,15 @@ python src/provision_user_key.py \
   --admin-key 0xDEADC0DECAFEBABE1337BEEFCAFEFACE
 ```
 
-### 2. Run the 5-Scenario Quickstart Demo
+### 2. Run the Interactive Terminal
+
+```bash
+python terminal.py
+```
+
+Then use `provision`, `mount`, `write`, `read`, `remember`, `recall`, `status`, and `dismantle` inside the terminal.
+
+### 3. Run the 5-Scenario Quickstart Demo
 
 ```bash
 python src/example_usage.py
@@ -52,20 +60,22 @@ On the first run, `ccs_runtime.py` automatically compiles the topologically leve
 - **Scenario 4:** Tier 3 (HPC) associative CAM detection of a 1-bit mutated zero-day payload (`Slot [0]`).
 - **Scenario 5:** Graceful `0.00 V` full-rail discharge and memory unlock.
 
-### 3. Run the 4-Pillar Full-Hardware & Z3 Verification Suite
+### 4. Run the 4-Pillar Full-Hardware & Z3 Verification Suite
 
 ```bash
 pip install z3-solver
 python src/run_preflight_github_check.py
 ```
 
-### 4. Inspect the Blank Netlist
+### 5. Inspect the Blank Netlist
 
 ```bash
 python src/inspect_netlist.py src/blank_6tier_soc_3d_die.npz
 ```
 
 ---
+
+## Why This Matters
 
 **Autonomous In-Memory Cognitive Cyber Defense Architecture via 128-bit eFuse Logic Locking, AVX2 Telegrapher Wave Reflectometry, and 0.00V Active Clamping**
 
@@ -78,33 +88,13 @@ The enclave is designed to:
 - Recognize mutated zero-day attack payloads at line rate via a **4-slot biomorphic associative memory (Hippocampus)**.
 - Clamp the 64-bit output bus to `0.00 V` within `133.5 ps` on unauthorized access, and lock via **Apoptosis + Circuit-SAT Deadlock** on persistent assault.
 
-### Why this matters in the AI-agent era
+### In the AI-agent era
 
 AI agents and LLM applications run on API keys, access tokens, and signing keys. Those secrets eventually sit in host memory as plaintext — and an attacker who reaches that memory (kernel-level malware, a compromised hypervisor, or DMA hardware such as PCILeech) does not need to break the model at all. They just scrape the keys and walk away as the agent.
 
 SDS is a defense layer below the software stack: it keeps secrets out of RAM in plaintext form, detects linear memory sweeps and mutated attack payloads in hardware logic, and clamps compromised buses to `0.00 V`. Model safety decides what an agent *says*; this decides whether its keys can be *stolen*.
 
 ---
-
-## Table of Contents
-
-- [Quick Start](#quick-start)
-- [Table of Contents](#table-of-contents)
-- [Problem Statement](#problem-statement)
-- [Architecture](#architecture)
-  - [6-Tier 3D Monolithic Stack](#6-tier-3d-monolithic-stack)
-  - [Compiled-Code Silicon (CCS), L3 Pinning \& Telegrapher TDR](#compiled-code-silicon-ccs-l3-pinning--telegrapher-tdr)
-  - [Full-Folding Provisioning \& Hermetic Pin-Cutting](#full-folding-provisioning--hermetic-pin-cutting)
-- [Python SDK Usage](#python-sdk-usage)
-- [Verification](#verification)
-  - [Empirical Telemetry (Measured on Windows 11 / AMD Ryzen 5 3600 / MSVC AVX2)](#empirical-telemetry-measured-on-windows-11--amd-ryzen-5-3600--msvc-avx2)
-  - [Formal Cryptanalysis (Microsoft Z3 SMT Solver)](#formal-cryptanalysis-microsoft-z3-smt-solver)
-- [Repository Structure](#repository-structure)
-- [Threat Model](#threat-model)
-  - [In Scope](#in-scope)
-  - [Out of Scope](#out-of-scope)
-- [Citation](#citation)
-- [License](#license)
 
 ---
 
@@ -120,6 +110,8 @@ UCD-SoC v2.0 replaces mutable software branching with hardware circuit invariant
 2. **Zero-Plaintext Residency (SSC)** – Volatile DRAM holds only maximal-entropy ciphertext (`15 ps` combinational Galois SPN).
 3. **Cognitive Zero-Day Recall (HPC)** – 4-slot biomorphic attractor memory with 4-way parallel Hamming CAM detects 1–2 bit mutated attack variants in `<= 133.5 ps`.
 4. **Output Clamping, Apoptosis & Deadlock (LAI + UAG)** – Linear sweeps (`|dAddr| = 1`, Step +8), DMA bursts, or wrong keys force the output bus to `0.00 V` in `<= 133.5 ps`; sustained attacks trigger `memset(0)` apoptosis (`1.2 ms`) and Circuit-SAT deadlock unlocked solely by a 128-bit Admin Key through a 5-round Keccak-Chi + 64-bit ARX trapdoor.
+
+---
 
 ---
 
@@ -178,6 +170,8 @@ Executing `provision_user_key.py` transforms the public `blank_6tier_soc_3d_die.
 
 ---
 
+---
+
 ## Python SDK Usage
 
 ```python
@@ -205,6 +199,8 @@ with SDSEnclave.mount("provisioned_6tier_soc_3d_die.npz") as enclave:
 
 # Exiting the context manager forces 0.00V discharge and unlocks physical memory
 ```
+
+---
 
 ---
 
@@ -236,26 +232,6 @@ with SDSEnclave.mount("provisioned_6tier_soc_3d_die.npz") as enclave:
 
 ---
 
-## Repository Structure
-
-```text
-.
-├── terminal.py                           # Interactive terminal (start here)
-├── src/
-│   ├── blank_6tier_soc_3d_die.npz        # Golden Blank 6-Tier 3D Netlist (18,206 gates, zero secrets)
-│   ├── provision_user_key.py             # In-situ 128b eFuse welding, full folding & pin-cutting (1147 -> 891)
-│   ├── ccs_runtime.py                    # Native CCS C/AVX2 compiler, 64B VirtualLock/mlock & Telegrapher FDTD
-│   ├── sds_enclave_driver.py             # Python SDK driver (mount, secure_write/read, remember/recall, rescue)
-│   ├── example_usage.py                  # 5-scenario end-to-end operational quickstart
-│   ├── run_preflight_github_check.py     # 4-Pillar full-hardware, L3 tomography, stress & Z3 SMT verification
-│   └── inspect_netlist.py                # Safe read-only .npz netlist inspector (allow_pickle=False)
-├── docs/                                 # White paper and datasheet
-├── archive/v1.0/                         # Previous V1.0 release
-├── requirements.txt                      # NumPy, optional z3-solver, Pillow
-├── LICENSE                               # Apache License 2.0
-└── README.md
-```
-
 ---
 
 ## Threat Model
@@ -274,6 +250,33 @@ with SDSEnclave.mount("provisioned_6tier_soc_3d_die.npz") as enclave:
 
 - **Hardware keyloggers** – Input captured before reaching software.
 - **Bulk data encryption** – High-throughput media/disk workloads, where dedicated extensions (`AES-NI`) are appropriate.
+
+---
+
+---
+
+## Repository Structure
+
+```text
+.
+├── terminal.py                           # Interactive terminal (start here)
+├── src/
+│   ├── blank_6tier_soc_3d_die.npz        # Golden Blank 6-Tier 3D Netlist (18,206 gates, zero secrets)
+│   ├── provision_user_key.py             # In-situ 128b eFuse welding, full folding & pin-cutting (1147 -> 891)
+│   ├── ccs_runtime.py                    # Native CCS C/AVX2 compiler, 64B VirtualLock/mlock & Telegrapher FDTD
+│   ├── sds_enclave_driver.py             # Python SDK driver (mount, secure_write/read, remember/recall, rescue)
+│   ├── example_usage.py                  # 5-scenario end-to-end operational quickstart
+│   ├── run_preflight_github_check.py     # 4-Pillar full-hardware, L3 tomography, stress & Z3 SMT verification
+│   └── inspect_netlist.py                # Safe read-only .npz netlist inspector (allow_pickle=False)
+├── assets/                               # Architecture diagram and terminal demo media
+├── docs/                                 # White paper and datasheet
+├── archive/v1.0/                         # Previous V1.0 release
+├── requirements.txt                      # NumPy, optional z3-solver, Pillow
+├── LICENSE                               # Apache License 2.0
+└── README.md
+```
+
+---
 
 ---
 
@@ -296,6 +299,8 @@ If you use this work, please cite the technical white paper:
   url         = {https://doi.org/10.5281/zenodo.25526702}
 }
 ```
+
+---
 
 ---
 
