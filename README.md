@@ -271,7 +271,7 @@ with SDSEnclave.mount("src/provisioned_6tier_soc_3d_die.npz") as enclave:
 .
 ├── terminal.py                           # Interactive terminal (start here)
 ├── src/
-│   ├── blank_6tier_soc_3d_die.npz        # Golden Blank 6-Tier 3D Netlist (18,206 gates, zero secrets)
+│   ├── blank_6tier_soc_3d_die.npz        # Golden Blank 6-Tier 3D Routed Die (18,206 gates, zero secrets)
 │   ├── provision_user_key.py             # In-situ 128b eFuse welding, full folding & pin-cutting (1,147 -> 891)
 │   ├── ccs_runtime.py                    # Native CCS C/AVX2 compiler, 64B VirtualLock/mlock & Telegrapher FDTD
 │   ├── sds_enclave_driver.py             # Python SDK driver (mount, secure_write/read, remember/recall, rescue)
@@ -312,7 +312,7 @@ If you use this work, please cite the technical white paper:
 
 ## License
 
-- The software drivers, CCS runtime, provisioning scripts, verification harnesses, and golden blank netlist in this repository are licensed under the [Apache License 2.0](LICENSE).
+- The software drivers, CCS runtime, provisioning scripts, verification harnesses, and golden blank 3D routed die in this repository are licensed under the [Apache License 2.0](LICENSE).
 - The architectural concepts described in Claims 1–8 of the white paper are published as defensive prior art.
 - The proprietary Virtual Foundry synthesis compiler, placement auto-tuning heuristics, and GPU Navier-Stokes continuum router are not included in this repository and remain proprietary to QuantNature Global.
 
