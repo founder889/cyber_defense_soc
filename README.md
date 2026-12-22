@@ -5,6 +5,10 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25526702.svg)](https://doi.org/10.5281/zenodo.25526702) [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/) [![Architecture](https://img.shields.io/badge/Architecture-6--Tier%203D%20Monolithic-9cf.svg)](#architecture) [![BEOL Routing](https://img.shields.io/badge/BEOL%20Routing-14--Layer%20TOF%E2%89%A10-brightgreen.svg)](#verification) [![License](https://img.shields.io/badge/License-Apache%202.0-orange.svg)](LICENSE)
 
 
+![Terminal demo](assets/terminal-demo.gif)
+
+[Watch the terminal demo (MP4)](assets/terminal-demo.mp4)
+
 ## Quick Start
 
 ### 1. Install & Provision (In-Situ eFuse Burn-In)
@@ -120,9 +124,6 @@ UCD-SoC v2.0 replaces mutable software branching with hardware circuit invariant
 </p>
 
 ### 6-Tier 3D Monolithic Stack
-![Terminal demo](assets/terminal-demo.gif)
-
-[Watch the terminal demo (MP4)](assets/terminal-demo.mp4)
 
 
 All six tiers are physically placed on a $120 \times 120 \times 14$ BEOL dielectric grid ($201,600$ G-Cells) and routed with zero congestion overflow ($\text{TOF} \equiv 0$, $1.2774\text{ m}$ copper wirelength, $F_{\max} = 5.04\text{ GHz}$):
