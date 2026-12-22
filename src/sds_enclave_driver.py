@@ -229,8 +229,8 @@ class SDSEnclave:
         self.mounted = True
         print(f"[+] SDSEnclave mounted ({self.engine.backend_label} | {self.total_cells:,} gates active).")
 
-    def verify_cache_residency(self) -> dict:
-        return self.engine.verify_cache_residency()
+    def verify_cache_residency(self, iters: int = 200000) -> dict:
+        return self.engine.verify_cache_residency(iters=iters)
 
     def secure_write(self, addr: int, plaintext_64b: int) -> int:
         if not self.mounted:
