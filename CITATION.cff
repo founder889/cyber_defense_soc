@@ -6,8 +6,8 @@ authors:
   - name: "Steven K"
     affiliation: "QuantNature Global"
 repository-code: "https://github.com/founder889/cyber_defense_soc"
-url: "https://doi.org/10.5281/zenodo.25126219"
-doi: "10.5281/zenodo.25126219"
+url: "https://doi.org/10.5281/zenodo.25526702"
+doi: "10.5281/zenodo.25526702"
 license: Apache-2.0
 keywords:
   - hardware-security
@@ -27,5 +27,5 @@ preferred-citation:
     - name: "Steven K"
       affiliation: "QuantNature Global"
   year: 2026
-  doi: "10.5281/zenodo.25126219"
-  url: "https://doi.org/10.5281/zenodo.25126219"
+  doi: "10.5281/zenodo.25526702"
+  url: "https://doi.org/10.5281/zenodo.25526702"
