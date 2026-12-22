@@ -45,7 +45,25 @@ python src/provision_user_key.py \
 python terminal.py
 ```
 
-Then use `provision`, `mount`, `write`, `read`, `remember`, `recall`, `status`, and `dismantle` inside the terminal.
+Terminal commands:
+| Command | Description |
+|---|---|
+| `help` | Show available commands |
+| `provision` | Burn 128-bit eFuse keys & cut 256 pins (1147 -> 891) |
+| `mount` | Compile/load CCS, pin L3 cache, run ABI+SRI & activate |
+| `write <addr> <value>` | Scramble & commit 64-bit plaintext to encrypted RAM |
+| `read <addr>` | Restore 64-bit plaintext from encrypted RAM slot |
+| `remember <sig32>` | Lock 32-bit threat signature into Tier 3 (HPC) memory |
+| `recall <sig32> [thresh]` | Probe Tier 3 CAM for mutated payload resonance |
+| `tdr [tap_mask]` | Run Tier 1 AVX2 Telegrapher FDTD wave check |
+| `cache` | Measure L3 cache-pinned vs DRAM latency |
+| `rescue <admin_key>` | Discharge Circuit-SAT deadlock with 128-bit Admin Key |
+| `status` | Show live HUD (backend, slots, clamp/deadlock flags) |
+| `inspect` | Inspect .npz arrays & SHA-256 safely |
+| `dismantle` | 0.00V rail discharge, unlock RAM, and wipe slots |
+| `clear` | Clear screen and redraw banner |
+| `quit` / `exit` | Dismantle cleanly and exit terminal |
+
 
 ### 3. Run the 5-Scenario Quickstart Demo
 
