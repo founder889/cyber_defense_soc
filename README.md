@@ -17,13 +17,13 @@ cd cyber_defense_soc
 pip install -r requirements.txt
 
 # Burn 128-bit Master & Admin keys, run full constant folding, and cut 256 eFuse pins (1,147 -> 891)
-python provision_user_key.py
+python src/provision_user_key.py
 ```
 
 Or specify custom 128-bit keys:
 
 ```bash
-python provision_user_key.py \
+python src/provision_user_key.py \
   --master-key 0xA1B2C3D4E5F607189E3779B97F4A2C5D \
   --admin-key 0xDEADC0DECAFEBABE1337BEEFCAFEFACE
 ```
@@ -31,7 +31,7 @@ python provision_user_key.py \
 ### 2. Run the 5-Scenario Quickstart Demo
 
 ```bash
-python example_usage.py
+python src/example_usage.py
 ```
 
 On the first run, `ccs_runtime.py` automatically compiles the topologically levelized netlist and AVX2 Telegrapher FDTD solver into a host-native shared library (`.dll`/`.so`), aligns all silicon state buffers to 64-byte cache lines, locks physical pages (`VirtualLock`/`mlock`), and boots through Tiers 0–5:
@@ -45,13 +45,13 @@ On the first run, `ccs_runtime.py` automatically compiles the topologically leve
 
 ```bash
 pip install z3-solver
-python run_preflight_github_check.py
+python src/run_preflight_github_check.py
 ```
 
 ### 4. Inspect the Blank Netlist
 
 ```bash
-python inspect_netlist.py blank_6tier_soc_3d_die.npz
+python src/inspect_netlist.py src/blank_6tier_soc_3d_die.npz
 ```
 
 ---
@@ -228,14 +228,17 @@ with SDSEnclave.mount("provisioned_6tier_soc_3d_die.npz") as enclave:
 
 ```text
 .
-├── blank_6tier_soc_3d_die.npz            # Golden Blank 6-Tier 3D Netlist (18,206 gates, zero secrets)
-├── provision_user_key.py                 # In-situ 128b eFuse welding, full folding & pin-cutting (1147 -> 891)
-├── ccs_runtime.py                        # Native CCS C/AVX2 compiler, 64B VirtualLock/mlock & Telegrapher FDTD
-├── sds_enclave_driver.py                 # Python SDK driver (mount, secure_write/read, remember/recall, rescue)
-├── example_usage.py                      # 5-scenario end-to-end operational quickstart
-├── run_preflight_github_check.py         # 4-Pillar full-hardware, L3 tomography, stress & Z3 SMT verification
-├── pure_avx2_telegrapher.cpp             # Standalone C++ AVX2 Telegrapher FDTD benchmark
-├── inspect_netlist.py                    # Safe read-only .npz netlist inspector (allow_pickle=False)
+├── terminal.py                           # Interactive terminal (start here)
+├── src/
+│   ├── blank_6tier_soc_3d_die.npz        # Golden Blank 6-Tier 3D Netlist (18,206 gates, zero secrets)
+│   ├── provision_user_key.py             # In-situ 128b eFuse welding, full folding & pin-cutting (1147 -> 891)
+│   ├── ccs_runtime.py                    # Native CCS C/AVX2 compiler, 64B VirtualLock/mlock & Telegrapher FDTD
+│   ├── sds_enclave_driver.py             # Python SDK driver (mount, secure_write/read, remember/recall, rescue)
+│   ├── example_usage.py                  # 5-scenario end-to-end operational quickstart
+│   ├── run_preflight_github_check.py     # 4-Pillar full-hardware, L3 tomography, stress & Z3 SMT verification
+│   └── inspect_netlist.py                # Safe read-only .npz netlist inspector (allow_pickle=False)
+├── docs/                                 # White paper and datasheet
+├── archive/v1.0/                         # Previous V1.0 release
 ├── requirements.txt                      # NumPy, optional z3-solver, Pillow
 ├── LICENSE                               # Apache License 2.0
 └── README.md
