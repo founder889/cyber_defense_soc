@@ -4,6 +4,8 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25526702.svg)](https://doi.org/10.5281/zenodo.25526702) [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/) [![Architecture](https://img.shields.io/badge/Architecture-6--Tier%203D%20Monolithic-9cf.svg)](#architecture) [![BEOL Routing](https://img.shields.io/badge/BEOL%20Routing-14--Layer%20TOF%E2%89%A10-brightgreen.svg)](#verification) [![License](https://img.shields.io/badge/License-Apache%202.0-orange.svg)](LICENSE)
 
+![Terminal detection counters](assets/terminal-detection.png)
+
 **Chip explanation**
 
 ![Terminal demo](assets/terminal-demo.gif)
