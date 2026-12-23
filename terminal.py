@@ -460,6 +460,7 @@ def run_terminal() -> None:
 
     enclave = None
     slots = {}
+    counters = {"writes": 0, "readbacks": 0, "clamps": 0, "matches": 0}
 
     try:
         while True:
@@ -527,8 +528,10 @@ def run_terminal() -> None:
                     try:
                         scrambled = enclave.secure_write(addr, val)
                         slots[addr] = scrambled
+                        counters["writes"] += 1
                         log("OK", f"Scrambled → RAM [{WHITE}0x{addr:X}{RESET}]: {CYAN}0x{scrambled:016X}{RESET}")
                     except EnclaveSecurityBreachError as e:
+                        counters["clamps"] += 1
                         log("ERR", str(e))
 
                 elif cmd == "read" and len(parts) == 2:
@@ -542,8 +545,10 @@ def run_terminal() -> None:
                         continue
                     try:
                         plain = enclave.secure_read(addr, slots[addr])
+                        counters["readbacks"] += 1
                         log("OK", f"Plaintext restored [{WHITE}0x{addr:X}{RESET}]: {GREEN}0x{plain:016X}{RESET}")
                     except EnclaveSecurityBreachError as e:
+                        counters["clamps"] += 1
                         log("ERR", str(e))
 
                 elif cmd == "remember" and len(parts) == 2:
@@ -562,6 +567,7 @@ def run_terminal() -> None:
                     thresh = int(parts[2], 0) if len(parts) == 3 else 10
                     hit, slot_id = enclave.recall(probe, threshold=thresh)
                     if hit:
+                        counters["matches"] += 1
                         log("OK", f"HPC CAM Resonance: {RED}MATCH=True{RESET} in {WHITE}Slot [{slot_id}]{RESET} (thresh<={thresh}b)")
                     else:
                         log("INF", f"HPC CAM Resonance: {GREEN}MATCH=False{RESET} (no known engram within {thresh}b)")
@@ -620,6 +626,7 @@ def run_terminal() -> None:
                         st = f"{RED}DEADLOCKED{RESET}" if deadlocked else (f"{RED}CLAMPED{RESET}" if clamped else f"{TEAL}LIVE{RESET}")
                         log("HUD", f"State: {st}  |  Backend: {WHITE}{enclave.engine.backend_label}{RESET}  |  "
                                    f"Slots: {WHITE}{len(slots)}{RESET}  |  Clamp: {clamped}  |  Deadlock: {deadlocked}")
+                        log("HUD", f"Counters: writes={counters['writes']} readbacks={counters['readbacks']} clamps={counters['clamps']} matches={counters['matches']}")
 
                 elif cmd == "dismantle":
                     if enclave is None or not enclave.mounted:
