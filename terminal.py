@@ -627,6 +627,8 @@ def run_terminal() -> None:
                         log("HUD", f"State: {st}  |  Backend: {WHITE}{enclave.engine.backend_label}{RESET}  |  "
                                    f"Slots: {WHITE}{len(slots)}{RESET}  |  Clamp: {clamped}  |  Deadlock: {deadlocked}")
                         log("HUD", f"Counters: writes={counters['writes']} readbacks={counters['readbacks']} clamps={counters['clamps']} matches={counters['matches']}")
+                        log("HUD", "Tiers: ABI framing · SRI TDR/canary · Sentry scramble · HPC recall · Leukocyte scan watch · Undertaker clamp")
+                        log("HUD", f"Die: 18,206 gates · 14-layer BEOL · 891-pin provisioned · slots={len(slots)}")
 
                 elif cmd == "dismantle":
                     if enclave is None or not enclave.mounted:
