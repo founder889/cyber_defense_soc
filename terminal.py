@@ -87,13 +87,7 @@ WHITE   = "\033[38;2;238;244;255m"
 
 GRADIENT = [INDIGO, BLUE, CYAN, TEAL, GREEN]
 
-BANNER_LINES = r"""
-  ___                  _   _   _       _
- / _ \ _   _  __ _ _ _| |_| \ | | __ _| |_ _   _ _ __ ___
-| | | | | | |/ _` | '_| __|  \| |/ _` | __| | | | '__/ _ \
-| |_| | |_| | (_| | | | |_| |\  | (_| | |_| |_| | | |  __/
- \__\_\\__,_|\__,_|_|  \__|_| \_|\__,_|\__|\__,_|_|  \___|
-""".strip("\n").splitlines()
+BANNER_LINES = ["Cyber Defense SoC V2.0"]
 
 
 def _query_vt(seq: str, terminator: str, timeout: float = 0.12) -> str:
